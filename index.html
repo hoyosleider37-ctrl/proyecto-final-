@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyecto Final - Casos en Cómic</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📚 Proyecto Final</h1>
+    <p>Casos paso a paso en cómic + Monitor ESP32</p>
+  </header>
+
+  <main>
+    <section class="caso">
+      <h2>CASO 1: Medir la luz con ESP32</h2>
+      <p><b>Problema:</b> Necesitamos saber cuánta luz hay en el salón.</p>
+
+      <div class="comic">
+        <div class="vineta">
+          <span>1️⃣</span>
+          <h3>Paso 1</h3>
+          <p>Conectamos el sensor de luz a la ESP32.</p>
+        </div>
+        <div class="vineta">
+          <span>2️⃣</span>
+          <h3>Paso 2</h3>
+          <p>La ESP32 lee la señal. Si sube la luz, sube el número.</p>
+        </div>
+        <div class="vineta">
+          <span>3️⃣</span>
+          <h3>Paso 3</h3>
+          <p>Mostramos el valor en la pantalla de la app.</p>
+        </div>
+        <div class="vineta">
+          <span>4️⃣</span>
+          <h3>Paso 4</h3>
+          <p>Si hay mucha luz = ☀️, si hay poca = 🌙</p>
+        </div>
+      </div>
+
+      <button onclick="verSolucion()">Ver solución paso a paso</button>
+      <p id="solucion"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
