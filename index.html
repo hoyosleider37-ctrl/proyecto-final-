@@ -9,42 +9,30 @@
 <body>
   <header>
     <h1>📚 Proyecto Final</h1>
-    <p>Casos paso a paso en cómic + Monitor ESP32</p>
   </header>
 
   <main>
-    <section class="caso">
-      <h2>CASO 1: Medir la luz con ESP32</h2>
-      <p><b>Problema:</b> Necesitamos saber cuánta luz hay en el salón.</p>
+  <div class="medidor">
+    <h2>💡 Intensidad de Luz</h2>
+    <p id="estado">🌙 Oscuro</p>
+    <h1 id="valor">0 lux</h1>
+    
+    <div class="barra-fondo">
+      <div id="barra" class="barra"></div>
+    </div>
 
-      <div class="comic">
-        <div class="vineta">
-          <span>1️⃣</span>
-          <h3>Paso 1</h3>
-          <p>Conectamos el sensor de luz a la ESP32.</p>
-        </div>
-        <div class="vineta">
-          <span>2️⃣</span>
-          <h3>Paso 2</h3>
-          <p>La ESP32 lee la señal. Si sube la luz, sube el número.</p>
-        </div>
-        <div class="vineta">
-          <span>3️⃣</span>
-          <h3>Paso 3</h3>
-          <p>Mostramos el valor en la pantalla de la app.</p>
-        </div>
-        <div class="vineta">
-          <span>4️⃣</span>
-          <h3>Paso 4</h3>
-          <p>Si hay mucha luz = ☀️, si hay poca = 🌙</p>
-        </div>
-      </div>
-
-      <button onclick="verSolucion()">Ver solución paso a paso</button>
-      <p id="solucion"></p>
-    </section>
-  </main>
-
+      <div class="medidor">
+    <h2>⚡ Pulsos de Disparo que recibe la Tarjeta 2</h2>
+    <p>Estos son los pulsos que van a los MOC3021</p>
+    <canvas id="pulsos" width="550" height="150" style="width:100%; background:#111; border-radius:10px;"></canvas>
+    <p id="infoPulso">Pulso: Apagado</p>
+  </div>
+    
+    <p>0 -------------------- 100%</p>
+    <input type="range" id="simulador" min="0" max="100" value="0">
+    <p>Mueve esto para simular la luz del sensor</p>
+  </div>
+</main>
   <script src="app.js"></script>
 </body>
 </html>

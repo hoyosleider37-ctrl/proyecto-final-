@@ -65,3 +65,26 @@ button:hover {
   margin-top: 15px;
   text-align: center;
 }
+
+.medidor {
+  background: white;
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  border: 3px solid black;
+}
+.barra-fondo {
+  background: #ddd;
+  height: 30px;
+  border-radius: 15px;
+  overflow: hidden;
+  border: 2px solid black;
+}
+.barra {
+  background: linear-gradient(to right, #ffcc00, #ff9900);
+  height: 100%;
+  width: 0%;
+}
+#simulador { width: 100%; margin-top: 20px; }
