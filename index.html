@@ -7,8 +7,11 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
+  <header style="display: flex; justify-content: space-between; align-items: center; padding: 10px 15px;">
     <h1>📚 Proyecto Final</h1>
+    <div id="reloj" style="background: white; border: 2px solid black; border-radius: 10px; padding: 5px 12px; font-weight: bold; font-size: 18px; color: black;">
+      10:42 AM
+    </div>
   </header>
 
   <main>
@@ -34,5 +37,19 @@
   </div>
 </main>
   <script src="app.js"></script>
+  <script>
+    function actualizarHora() {
+      const ahora = new Date();
+      let hora = ahora.getHours();
+      let minutos = ahora.getMinutes();
+      let ampm = hora >= 12 ? 'PM' : 'AM';
+      hora = hora % 12;
+      hora = hora ? hora : 12;
+      if (minutos < 10) minutos = '0' + minutos;
+      document.getElementById('reloj').textContent = hora + ':' + minutos + ' ' + ampm;
+    }
+    setInterval(actualizarHora, 1000);
+    actualizarHora();
+  </script>
 </body>
 </html>
