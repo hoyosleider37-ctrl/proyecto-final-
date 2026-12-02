@@ -5,37 +5,49 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Proyecto Final - Casos en Cómic</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .contenedor { display: flex; gap: 15px; align-items: flex-start; }
+    .panel-botones { display: flex; flex-direction: column; gap: 15px; width: 200px; }
+    .btn { border: none; border-radius: 15px; padding: 20px 10px; font-size: 20px; font-weight: bold; color: white; cursor: pointer; box-shadow: 0 6px 0 rgba(0,0,0,0.3); transition: 0.1s; }
+    .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,0.3); }
+    .btn-encender { background: #22c55e; box-shadow: 0 6px 0 #14532d; }
+    .btn-apagar { background: #ef4444; box-shadow: 0 6px 0 #7f1d1d; }
+    .btn-apagado { opacity: 0.5; }
+    #estadoSistema { text-align: center; font-weight: bold; background: white; border: 2px solid black; border-radius: 10px; padding: 8px; }
+  </style>
 </head>
 <body>
   <header style="display: flex; justify-content: space-between; align-items: center; padding: 10px 15px;">
     <h1>📚 Proyecto Final</h1>
-    <div id="reloj" style="background: white; border: 2px solid black; border-radius: 10px; padding: 5px 12px; font-weight: bold; font-size: 18px; color: black;">
-      10:42 AM
-    </div>
+    <div id="reloj" style="background: white; border: 2px solid black; border-radius: 10px; padding: 5px 12px; font-weight: bold; font-size: 18px; color: black;">10:55 AM</div>
   </header>
 
-  <main>
-  <div class="medidor">
-    <h2>💡 Intensidad de Luz</h2>
-    <p id="estado">🌙 Oscuro</p>
-    <h1 id="valor">0 lux</h1>
-    
-    <div class="barra-fondo">
-      <div id="barra" class="barra"></div>
-    </div>
+  <main class="contenedor">
+    <div class="medidor" style="flex:1;">
+      <h2>💡 Intensidad de Luz</h2>
+      <p id="estado">🌙 Oscuro</p>
+      <h1 id="valor">0 lux</h1>
+      <div class="barra-fondo"><div id="barra" class="barra"></div></div>
 
       <div class="medidor">
-    <h2>⚡ Pulsos de Disparo que recibe la Tarjeta 2</h2>
-    <p>Estos son los pulsos que van a los MOC3021</p>
-    <canvas id="pulsos" width="550" height="150" style="width:100%; background:#111; border-radius:10px;"></canvas>
-    <p id="infoPulso">Pulso: Apagado</p>
-  </div>
-    
-    <p>0 -------------------- 100%</p>
-    <input type="range" id="simulador" min="0" max="100" value="0">
-    <p>Mueve esto para simular la luz del sensor</p>
-  </div>
-</main>
+        <h2>⚡ Pulsos de Disparo que recibe la Tarjeta 2</h2>
+        <p>Estos son los pulsos que van a los MOC3021</p>
+        <canvas id="pulsos" width="550" height="150" style="width:100%; background:#111; border-radius:10px;"></canvas>
+        <p id="infoPulso">Pulso: Apagado</p>
+      </div>
+      <p>0 -------------------- 100%</p>
+      <input type="range" id="simulador" min="0" max="100" value="0">
+      <p>Mueve esto para simular la luz del sensor</p>
+    </div>
+
+    <!-- BOTONES NUEVOS -->
+    <div class="panel-botones">
+      <button id="btnEncender" class="btn btn-encender" onclick="encenderTodo()">🟢 ENCENDER TODO</button>
+      <button id="btnApagar" class="btn btn-apagar" onclick="apagarTodo()">🔴 APAGAR TODO</button>
+      <p id="estadoSistema">🔴 Sistema APAGADO</p>
+    </div>
+  </main>
+
   <script src="app.js"></script>
   <script>
     function actualizarHora() {
@@ -43,13 +55,31 @@
       let hora = ahora.getHours();
       let minutos = ahora.getMinutes();
       let ampm = hora >= 12 ? 'PM' : 'AM';
-      hora = hora % 12;
-      hora = hora ? hora : 12;
+      hora = hora % 12; hora = hora ? hora : 12;
       if (minutos < 10) minutos = '0' + minutos;
       document.getElementById('reloj').textContent = hora + ':' + minutos + ' ' + ampm;
     }
-    setInterval(actualizarHora, 1000);
-    actualizarHora();
+    setInterval(actualizarHora, 1000); actualizarHora();
+
+    let sistemaEncendido = false;
+    function encenderTodo() {
+      sistemaEncendido = true;
+      document.getElementById('estadoSistema').textContent = '🟢 Sistema ENCENDIDO - ESP32 Activa';
+      document.getElementById('estadoSistema').style.background = '#dcfce7';
+      document.getElementById('simulador').disabled = false;
+      // Aqui luego conectamos con tu ESP32: fetch('http://IP-DE-TU-ESP32/encender')
+      alert('¡Sistema Encendido! La ESP32 ya puede recibir pulsos');
+    }
+    function apagarTodo() {
+      sistemaEncendido = false;
+      document.getElementById('estadoSistema').textContent = '🔴 Sistema APAGADO';
+      document.getElementById('estadoSistema').style.background = 'white';
+      document.getElementById('simulador').value = 0;
+      document.getElementById('simulador').disabled = true;
+      document.getElementById('valor').textContent = '0 lux';
+      document.getElementById('infoPulso').textContent = 'Pulso: Apagado';
+      alert('Sistema Apagado. ESP32 en pausa');
+    }
   </script>
 </body>
 </html>
